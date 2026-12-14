@@ -4,6 +4,16 @@
 (setq magit-diff-refine-hunk nil)
 
 (with-eval-after-load 'magit
+  ;; 让 `git log' 的 %h 与 `magit-abbrev-length' 取同一个缩写长度。
+  ;; `%h' 的长度来自 core.abbrev（默认 auto，按仓库规模算，
+  ;; 且与 `rev-parse --short' 的最短唯一规则不同），而图区续行按
+  ;; `magit-abbrev-length' 缩进；两者不等时续行比提交行少一格，
+  ;; log 图里的竖线就会错位（详见 docs/issue/I01）。显式固定长度后两边一致。
+  ;; 想改缩写长度就改这个数值（也决定 log 里 hash 的显示宽度）。
+  (unless (member "core.abbrev=8" magit-git-global-arguments)
+    (setq magit-git-global-arguments
+      (append magit-git-global-arguments '("-c" "core.abbrev=8"))))
+
   (add-to-list 'magit-repository-directories '("~/work" . 2))
   (cond
     ((jh/mac?) (add-to-list 'magit-repository-directories '("~/code" . 3)))
