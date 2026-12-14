@@ -91,6 +91,8 @@ flycheck_*.el
 multisession/*
 org-persist/*
 
+*.eld
+
 *.swp
 # End of https://www.gitignore.io/api/emacs
 
@@ -98,3 +100,4 @@ org-persist/*
 projectile-frecency.eld
 
 temp/*
+.workbuddy/*
