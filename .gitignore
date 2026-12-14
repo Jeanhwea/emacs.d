@@ -98,3 +98,4 @@ org-persist/*
 projectile-frecency.eld
 
 temp/*
+.workbuddy/*
